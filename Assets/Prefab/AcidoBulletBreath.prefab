@@ -13,6 +13,18 @@ PrefabInstance:
       value: AcidoBulletBreath
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: d3700ee8a71538643a7c1caf115d0d4a, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: d3700ee8a71538643a7c1caf115d0d4a, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: d3700ee8a71538643a7c1caf115d0d4a, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: d3700ee8a71538643a7c1caf115d0d4a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -52,6 +64,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: d3700ee8a71538643a7c1caf115d0d4a, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -85,6 +101,7 @@ MonoBehaviour:
   lifeTime: 5
   hpAmount: 5
   coolTimeSecond: 1
+  shrinkSpeed: 0.2
 --- !u!58 &5404529376581804444
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -119,4 +136,4 @@ CircleCollider2D:
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
-  m_Radius: 1
+  m_Radius: 0.6
