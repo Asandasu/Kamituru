@@ -16,6 +16,10 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Enemy
       objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: ec96c335596ae08439b02f3500780cc2, type: 3}
+      propertyPath: m_FlipY
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: ec96c335596ae08439b02f3500780cc2, type: 3}
       propertyPath: m_LocalScale.x
       value: 2
