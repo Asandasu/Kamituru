@@ -37,6 +37,7 @@ public class AttackHitbox : MonoBehaviour
 
     public void AttackEnd()
     {
+        Debug.Log("End");
         isAttacking = false;
 
         hitbox.enabled = false;

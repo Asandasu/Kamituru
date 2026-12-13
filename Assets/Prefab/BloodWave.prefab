@@ -30,7 +30,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3626916397498700004, guid: 585a87d719d40ca469ef7584f6e825db, type: 3}
       propertyPath: m_Color.r
-      value: 0.7264151
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 585a87d719d40ca469ef7584f6e825db, type: 3}
       propertyPath: m_LocalScale.x

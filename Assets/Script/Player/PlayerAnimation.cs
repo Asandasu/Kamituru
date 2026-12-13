@@ -50,6 +50,10 @@ public class PlayerAnimation : MonoBehaviour
         bool isFalling = playerRigid.velocity.y < -0.1f;
         animator.SetBool("fall", isFalling);
 
+        //下ボタンを入力中か
+        bool isUnderKey = controllerInput.moveY < 0f;
+        animator.SetBool("underKey", isUnderKey);
+
         // 攻撃
         if (controllerInput.attack) 
         {

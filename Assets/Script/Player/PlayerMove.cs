@@ -10,10 +10,14 @@ public class PlayerMove : MonoBehaviour
     [SerializeField] private float speedX = 3;
     [SerializeField] private float attackSpeed = 5;
 
+    [Header("ジャンプ設定")]
     [SerializeField] private float jumpPower = 5;
     [SerializeField] private int jumpCount = 2;
 
-    [SerializeField] private float fallSpeed = 8f;
+    [Header("ジャンプの重力調整")]
+    [SerializeField] private float lowJumpGravity = 2.5f;
+    [SerializeField] private float fallGravity = 2.2f;
+    [SerializeField] private float fallSpeed = 14f;
 
     [SerializeField] private Conversation conversation;
 
@@ -50,16 +54,11 @@ public class PlayerMove : MonoBehaviour
 
     void FixedUpdate()
     {
-        // 前回の物理判定で接地していたかを保存
         bool wasGrounded = isGrounded;
-
-        // 次の物理判定に備えてリセット
         isGrounded = false;
 
         if (!activer.isPlayerMove)
-        {
             return;
-        }
 
         AnimatorStateInfo stateInfo =
             animator.GetCurrentAnimatorStateInfo(0);
@@ -74,9 +73,28 @@ public class PlayerMove : MonoBehaviour
         // 横移動
         velocity.x = controllerInput.moveX * currentSpeed;
 
-        // 空中で落下速度の上限を設定
         if (!wasGrounded)
         {
+            float gravityMultiplier = 1f;
+
+            // 上昇中にジャンプボタンを離した場合
+            if (velocity.y > 0f && !controllerInput.jumpHeld)
+            {
+                gravityMultiplier = lowJumpGravity;
+            }
+            // 落下中
+            else if (velocity.y < 0f)
+            {
+                gravityMultiplier = fallGravity;
+            }
+
+            // 重力を追加してジャンプの軌道を調整
+            velocity.y += Physics2D.gravity.y
+                * playerRigid.gravityScale
+                * (gravityMultiplier - 1f)
+                * Time.fixedDeltaTime;
+
+            // 落下速度の上限
             velocity.y = Mathf.Max(velocity.y, -fallSpeed);
         }
 
